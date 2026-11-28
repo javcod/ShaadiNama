@@ -128,11 +128,17 @@
   window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredPrompt = e; if (installBtn) installBtn.hidden = false; });
   window.addEventListener("appinstalled", () => { if (installBtn) installBtn.hidden = true; toast("App install ho gaya! 🎉"); });
   if (installBtn) {
-    if (isIOS && !standalone) installBtn.hidden = false;
+    if (!standalone && (isIOS || /android/i.test(navigator.userAgent))) installBtn.hidden = false;
     installBtn.addEventListener("click", async () => {
-      if (deferredPrompt) { deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; installBtn.hidden = true; }
-      else if (isIOS) iosGuide();
-      else toast("Browser menu (⋮) mein 'Install app' ya 'Add to Home screen' dabao");
+      if (deferredPrompt) {
+        const p = deferredPrompt;
+        deferredPrompt = null;
+        p.prompt();
+        const r = await p.userChoice.catch(() => ({}));
+        if (r.outcome === "accepted") { installBtn.hidden = true; toast("Install ho raha hai... Home Screen check karo 📲"); }
+        else toast("Install nahi hua. Dobara try karne ke liye Chrome menu (⋮) > 'Install app' dabao");
+      } else if (isIOS) iosGuide();
+      else toast("Chrome menu (⋮) mein 'Install app' ya 'Add to Home screen' dabao");
     });
   }
 
@@ -169,6 +175,7 @@
         try {
           await OneSignal.init({
             appId: APP_ID,
+            safari_web_id: "web.onesignal.auto.4b99c5db-a7c9-461a-8333-facb0838095d",
             serviceWorkerPath: base.slice(1) + "push/onesignal/OneSignalSDKWorker.js",
             serviceWorkerParam: { scope: base + "push/onesignal/" },
             allowLocalhostAsSecureOrigin: location.hostname === "localhost"
@@ -183,53 +190,129 @@
     document.head.appendChild(s);
   }
   let OS = null;
-  if (osReady) osReady.then(o => { OS = o; paintPush(); });
+  if (osReady) osReady.then(o => { OS = o; if (OS && OS.Notifications.permission) { const g = guest.get(); if (g.name) OS.User.addTags({ name: g.name, side: g.side || "none" }).catch(() => {}); } });
 
-  const pushForm = $("#pushForm"), pushMsg = $("#pushMsg");
+  /* ---------- first-open gate: name + notifications ---------- */
+  const html = document.documentElement;
+  const gate = $("#gate");
+  const inApp = /FBAN|FBAV|Instagram|Line\/|Snapchat|; wv\)/i.test(navigator.userAgent);
+  const pushSupport = () => {
+    if (isIOS && !standalone) return "ios-install";
+    if (inApp) return "inapp";
+    if (!("Notification" in window) || !("serviceWorker" in navigator) || !("PushManager" in window)) return "unsupported";
+    return "ok";
+  };
   function sideRadios(container, name, value) {
     container.innerHTML = Object.entries(SIDES).map(([k, v]) => `<label><input type="radio" name="${name}" value="${k}"${value === k ? " checked" : ""}><span>${v}</span></label>`).join("");
   }
-  function subscribed() { return !!(OS && OS.Notifications.permission && OS.User.PushSubscription.optedIn); }
-  function paintPush() {
-    if (!pushForm) return;
+  function step(name) {
+    $$(".gate-step", gate).forEach(el => { el.hidden = el.dataset.step !== name; });
+    html.classList.add("gate-on");
+  }
+  function closeGate(remember = true) {
+    if (remember) store.set("ss_onboarded", 1);
+    html.classList.remove("gate-on");
     const g = guest.get();
-    if (!$("#pushName").value) $("#pushName").value = g.name;
-    if (!$("#pushSide").children.length) sideRadios($("#pushSide"), "pushSide", g.side);
-    const btn = $("#pushBtn");
-    if (subscribed()) {
-      pushForm.classList.add("on");
-      btn.textContent = "✓ Updates chalu hain · naam update karo";
-      pushMsg.textContent = `${g.name || "Aap"}, jaise hi koi rasam shuru hogi, aapko notification milega.`;
-    } else if (isIOS && !standalone) {
-      btn.textContent = "📲 Pehle app install karo";
-      pushMsg.textContent = "iPhone par notifications ke liye site ko Home Screen par add karna zaroori hai.";
-    } else if ("Notification" in window && Notification.permission === "denied") {
-      btn.textContent = "🔔 Updates chalu karo";
-      pushMsg.textContent = "Notifications block hain. Browser settings mein is site ke liye Notifications 'Allow' karo.";
+    if (g.name) toast(`Swagat hai ${g.name}! 💛`);
+  }
+  async function waitOS(ms) {
+    const t0 = Date.now();
+    while (!OS && Date.now() - t0 < ms) await new Promise(r => setTimeout(r, 150));
+    return OS;
+  }
+  let tries = 0;
+  function pushHelp(kind) {
+    const help = $("#gateHelp"), skip = $("#gateSkip"), btn = $("#gatePushBtn");
+    help.hidden = false;
+    if (kind === "denied") {
+      help.innerHTML = `Notifications block ho gaye hain. Chalu karne ke liye:<ol><li>Address bar mein 🔒 lock icon dabao</li><li><b>Permissions</b> → <b>Notifications</b> → <b>Allow</b></li><li>Phir neeche button dabao</li></ol>`;
+      btn.textContent = "🔄 Maine allow kar diya";
+      btn.onclick = () => location.reload();
+      skip.hidden = false;
+    } else if (kind === "dismissed") {
+      help.innerHTML = `Popup mein <b>Allow</b> dabana zaroori hai, tabhi rasmon ki khabar milegi.`;
+      if (tries >= 2) skip.hidden = false;
+    } else if (kind === "ios-install") {
+      help.innerHTML = `iPhone par notifications sirf app se aate hain:<ol><li>Safari mein neeche <b>Share</b> <span class="ios-share">⬆︎</span> dabao</li><li><b>Add to Home Screen</b> → <b>Add</b></li><li>Home Screen se <b>ShaadiNama</b> kholo</li></ol>`;
+      btn.hidden = true;
+      skip.hidden = false;
+      skip.textContent = "Abhi sirf website dekho";
+    } else if (kind === "inapp") {
+      help.innerHTML = `Yeh link app ke andar khula hai. Upar <b>⋮</b> dabao aur <b>Open in Chrome</b> (ya browser mein kholo) chuno.`;
+      btn.hidden = true;
+      skip.hidden = false;
+      skip.textContent = "Abhi aise hi dekho";
+    } else if (kind === "unsupported") {
+      help.innerHTML = `Is browser mein notifications nahi chalte. Android par Chrome use karo.`;
+      btn.hidden = true;
+      skip.hidden = false;
+      skip.textContent = "Site kholo →";
+    } else if (kind === "error") {
+      help.innerHTML = `Kuch gadbad hui. Internet check karke dobara try karo.`;
+      skip.hidden = tries < 2;
     }
   }
-  if (pushForm) {
-    paintPush();
-    pushForm.addEventListener("submit", async e => {
+  function afterPush() {
+    if (deferredPrompt) { step("install"); $("#gateDoneText").textContent = `${guest.get().name}, ab har rasam ki khabar aapko milegi. App install kar lo, ek tap mein khulega.`; }
+    else closeGate();
+  }
+  async function enablePush() {
+    const btn = $("#gatePushBtn");
+    tries++;
+    if (!APP_ID) { closeGate(); return; }
+    btn.disabled = true;
+    const os = OS || await waitOS(4000);
+    btn.disabled = false;
+    if (!os) { pushHelp("error"); return; }
+    try {
+      if (!os.Notifications.permission) await os.Notifications.requestPermission();
+      if (!os.Notifications.permission) { pushHelp(Notification.permission === "denied" ? "denied" : "dismissed"); return; }
+      if (!os.User.PushSubscription.optedIn) await os.User.PushSubscription.optIn();
+      const g = guest.get();
+      await os.User.addTags({ name: g.name, side: g.side || "none" });
+      afterPush();
+    } catch (e) { pushHelp("error"); }
+  }
+  function showPushStep() {
+    step("push");
+    const sup = pushSupport();
+    $("#gatePushText").textContent = `${guest.get().name}, jaise hi Haldi, Mehndi ya Shubh Vivah shuru hoga, aapke phone par turant khabar aayegi.`;
+    if (sup !== "ok") { pushHelp(sup); return; }
+    if ("Notification" in window && Notification.permission === "denied") pushHelp("denied");
+  }
+  if (gate) {
+    const g0 = guest.get();
+    $("#gateName").value = g0.name;
+    sideRadios($("#gateSide"), "gateSide", g0.side);
+    $("form[data-step=name]", gate).addEventListener("submit", e => {
       e.preventDefault();
-      const name = $("#pushName").value.trim();
-      const side = ($("input[name=pushSide]:checked", pushForm) || {}).value || "";
-      if (!name) { toast("Apna naam likho"); $("#pushName").focus(); return; }
-      guest.set({ name, side });
+      const name = $("#gateName").value.trim();
+      if (name.length < 2) { toast("Apna naam likho"); $("#gateName").focus(); return; }
+      if (/^prabhu/i.test(name) || /control room/i.test(name)) { toast("Yeh naam reserved hai, koi aur naam likho"); return; }
+      guest.set({ name, side: ($("input[name=gateSide]:checked", gate) || {}).value || "" });
       document.dispatchEvent(new CustomEvent("ss:guest"));
-      if (isIOS && !standalone) { iosGuide(); return; }
-      if (!("Notification" in window) || !("PushManager" in window)) { pushMsg.textContent = "Is browser mein notifications support nahi hain. Chrome (Android) ya iPhone par Home Screen app use karo."; return; }
-      if (!APP_ID) { toast("Naam save ho gaya! Notifications jaldi shuru honge."); return; }
-      if (!OS) { toast("Ek second... dobara tap karo"); return; }
-      try {
-        if (!OS.Notifications.permission) await OS.Notifications.requestPermission();
-        if (!OS.Notifications.permission) { paintPush(); if (Notification.permission !== "denied") pushMsg.textContent = "Permission nahi mili. Dobara try karo aur 'Allow' dabao."; return; }
-        if (!OS.User.PushSubscription.optedIn) await OS.User.PushSubscription.optIn();
-        await OS.User.addTags({ name, side: side || "none" });
-        toast(`Ho gaya ${name}! Ab har rasam ki khabar milegi 🔔`);
-      } catch (err) { pushMsg.textContent = "Kuch gadbad hui, thodi der baad try karo."; }
-      paintPush();
+      showPushStep();
     });
+    $("#gatePushBtn").addEventListener("click", () => { if (!$("#gatePushBtn").onclick) enablePush(); });
+    $("#gateSkip").addEventListener("click", () => {
+      if (pushSupport() === "ios-install") { try { sessionStorage.setItem("ss_skip", "1"); } catch (e) {} closeGate(false); }
+      else closeGate();
+    });
+    $("#gateEnter").addEventListener("click", () => closeGate());
+    $("#gateInstall").addEventListener("click", async () => {
+      if (deferredPrompt) { const p = deferredPrompt; deferredPrompt = null; p.prompt(); await p.userChoice.catch(() => {}); }
+      closeGate();
+    });
+
+    const g = guest.get();
+    const sup = pushSupport();
+    const skippedNow = (() => { try { return sessionStorage.getItem("ss_skip") === "1"; } catch (e) { return false; } })();
+    const granted = "Notification" in window && Notification.permission === "granted";
+    if (!g.name) step("name");
+    else if (sup === "ios-install" && !store.get("ss_onboarded", 0) && !skippedNow) showPushStep();
+    else if (sup === "ok" && !granted && Notification.permission !== "denied" && APP_ID) showPushStep();
+    else if (!store.get("ss_onboarded", 0)) closeGate();
+    else html.classList.remove("gate-on");
   }
 
   window.SSLive = { C, API, esc, toast, store, guest, cid, SIDES, fmtTime, fmtDay, refresh, onFeed: fn => subs.push(fn), setFast(v) { const was = fast; fast = !!v; if (fast && !was) { refresh(); schedule(); } }, get feed() { return feed; } };

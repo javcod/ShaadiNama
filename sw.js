@@ -1,4 +1,4 @@
-const VERSION = "ss-v1";
+const VERSION = "ss-v3";
 const CORE = [
   "./", "index.html", "css/style.css", "css/live.css", "js/config.js", "js/app.js", "js/live.js", "js/chat.js",
   "manifest.webmanifest", "assets/icons/icon-192.png", "assets/icons/icon-512.png", "assets/img/hero.jpg"

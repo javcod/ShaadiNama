@@ -16,6 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/live.css">
+<script>try{if(!localStorage.getItem("ss_onboarded"))document.documentElement.classList.add("gate-on")}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -24,11 +25,42 @@
 <meta name="apple-mobile-web-app-title" content="ShaadiNama">
 </head>
 <body>
+<div id="gate" class="gate" role="dialog" aria-modal="true" aria-label="ShaadiNama mein swagat">
+  <div class="gate-card">
+    <img class="gate-logo" src="assets/icons/icon-192.png" alt="" width="84" height="84">
+    <p class="gate-brand">ShaadiNama</p>
+    <p class="gate-sub">Sarvesh &amp; Shivangi ki shaadi</p>
+
+    <form class="gate-step" data-step="name" novalidate>
+      <h2>Aapka swagat hai 🙏</h2>
+      <p>Apna naam batao, taaki har update aapke naam se aaye.</p>
+      <input id="gateName" maxlength="40" placeholder="Aapka naam, jaise Neha Didi" autocomplete="name">
+      <p class="gate-label">Aap kis taraf se ho?</p>
+      <div class="side-pick" id="gateSide"></div>
+      <button class="btn btn-gold" type="submit">Aage badho →</button>
+    </form>
+
+    <div class="gate-step" data-step="push" hidden>
+      <h2>🔔 Notifications chalu karo</h2>
+      <p id="gatePushText">Jaise hi Haldi, Mehndi ya Shubh Vivah shuru hoga, aapke phone par turant khabar aayegi.</p>
+      <div class="gate-help" id="gateHelp" hidden></div>
+      <button class="btn btn-gold" id="gatePushBtn" type="button">🔔 Notifications chalu karo</button>
+      <button class="gate-skip" id="gateSkip" type="button" hidden>Bina notification ke aage badho</button>
+    </div>
+
+    <div class="gate-step" data-step="install" hidden>
+      <h2>✅ Ho gaya!</h2>
+      <p id="gateDoneText">Ab har rasam ki khabar aapko milegi.</p>
+      <button class="btn btn-gold" id="gateInstall" type="button">📲 App install karo</button>
+      <button class="gate-skip" id="gateEnter" type="button">Site kholo →</button>
+    </div>
+  </div>
+</div>
 
 <header class="site-header" id="siteHeader">
   <a href="#top" class="brand script" id="brand"></a>
   <nav class="site-nav" id="topnav">
-    <a href="#moments">Moments</a><a href="#events">Events</a><a href="#venue">Venue</a><a href="#updates">Live</a><a href="#album">Album</a><a href="#wishes">Wishes</a><a href="#chat">Chat</a>
+    <a href="#moments">Moments</a><a href="#events">Events</a><a href="#venue">Venue</a><a href="#album">Album</a><a href="#wishes">Wishes</a><a href="#chat">Chat</a>
   </nav>
 </header>
 
@@ -80,24 +112,6 @@
     </div>
   </section>
 
-  <section id="updates" class="section section-maroon live-section">
-    <h2 class="title light"><small>Shaadi ki</small>Live Updates</h2>
-    <p class="lead light">Jaise hi koi rasam shuru hogi, aapke phone par notification aa jayega, aapke naam ke saath.</p>
-    <div class="live-grid">
-      <div class="live-card">
-        <h3>Kya chal raha hai</h3>
-        <ul class="live-list" id="liveList"></ul>
-      </div>
-      <form class="live-card push-card" id="pushForm" novalidate>
-        <h3>🔔 Notifications chalu karo</h3>
-        <label class="field light"><span>Aapka naam</span><input id="pushName" maxlength="40" placeholder="jaise Neha Didi" autocomplete="name"></label>
-        <div class="field light"><span>Aap kis taraf se ho?</span><div class="side-pick" id="pushSide"></div></div>
-        <button class="btn btn-gold" id="pushBtn" type="submit">🔔 Updates chalu karo</button>
-        <p class="live-msg" id="pushMsg"></p>
-        <button type="button" class="btn btn-ghost light small-btn" id="installBtn" hidden>📲 App install karo</button>
-      </form>
-    </div>
-  </section>
 
   <section id="venue" class="section">
     <h2 class="title"><small>The</small>Venue</h2>
