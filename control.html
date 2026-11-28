@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>ShaadiNama · Control Room</title>
+<meta name="theme-color" content="#5a1420">
+<link rel="icon" href="assets/icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/live.css">
+</head>
+<body>
+<main class="cr">
+  <form class="cr-card cr-login" id="login">
+    <h2>🔐 Control Room</h2>
+    <p class="muted">Sirf Prabhuji ke liye. Apna PIN daalo.</p>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="12" placeholder="••••" required>
+    <button class="cr-btn gold" type="submit">Andar jao</button>
+    <p class="cr-status" id="loginMsg"></p>
+  </form>
+
+  <div id="app" hidden>
+    <div class="cr-head">
+      <h1><small>Sarvesh &amp; Shivangi</small>Control Room</h1>
+      <div class="cr-row" style="flex:none"><a class="cr-btn" href="./" target="_blank" rel="noopener">Site ↗</a><button class="cr-btn" id="logout" type="button">Logout</button></div>
+    </div>
+
+    <section class="cr-card">
+      <h2>Setup</h2>
+      <p class="cr-status" id="setupStatus"></p>
+      <label class="cr-check"><input type="checkbox" id="autoNotify"> Scheduled time par apne aap notification bhejo (backup)</label>
+      <p class="muted small">Shaadi mein time aage-peeche hota hai, isliye best hai ki rasam asli mein shuru ho tab neeche LIVE dabao.</p>
+      <div class="cr-row"><button class="cr-btn" id="testDevice" type="button">📱 Is phone ko test device banao</button><button class="cr-btn" id="testPush" type="button">Test notification bhejo</button></div>
+    </section>
+
+    <section class="cr-card">
+      <h2>Rasmein · Live control</h2>
+      <div id="events" style="display:grid;gap:10px"></div>
+    </section>
+
+    <section class="cr-card">
+      <h2>📣 Custom notification</h2>
+      <input id="cTitle" maxlength="80" placeholder="Title, jaise: Zaroori suchna">
+      <textarea id="cMsg" maxlength="300" placeholder="{name}, khana lag gaya hai! Sab dining hall mein aa jao 🍽️"></textarea>
+      <p class="muted small">{name} likhoge toh har guest ka naam aa jayega.</p>
+      <div class="cr-row">
+        <select id="cAud"></select>
+        <button class="cr-btn gold" id="cSend" type="button">Bhejo</button>
+      </div>
+    </section>
+
+    <section class="cr-card">
+      <h2>📌 Site banner</h2>
+      <input id="bText" maxlength="200" placeholder="Jaise: Baraat 7:15 par niklegi, sab gate par aa jao">
+      <div class="cr-row"><button class="cr-btn gold" id="bSet" type="button">Banner lagao</button><button class="cr-btn" id="bClear" type="button">Hatao</button></div>
+      <p class="cr-status" id="bNow"></p>
+    </section>
+
+    <section class="cr-card">
+      <h2>💬 Family Chat</h2>
+      <textarea id="sText" maxlength="300" placeholder="Control Room se message, jaise: Sister aa rahi hai, sab ready ho jao!"></textarea>
+      <div class="cr-row"><label class="cr-check"><input type="checkbox" id="sPin"> Pin bhi karo</label><button class="cr-btn gold" id="sSend" type="button">Chat mein bhejo</button></div>
+      <p class="cr-status" id="pinNow"></p>
+      <div class="cr-msgs" id="msgs"></div>
+    </section>
+  </div>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script src="js/config.js"></script>
+<script src="js/control.js"></script>
+</body>
+</html>

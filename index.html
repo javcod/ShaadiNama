@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sarvesh & Shivangi · The Wedding · 11.12.2026</title>
+<meta name="description" content="The wedding of Sarvesh & Shivangi, 11 December 2026, Lucknow. Events, dress codes, venue and shared photo album.">
+<meta property="og:title" content="Sarvesh & Shivangi · 11 · 12 · 2026">
+<meta property="og:description" content="Join us for the wedding celebrations in Lucknow. Events, dress codes, venue and our shared photo album.">
+<meta property="og:image" content="assets/img/hero.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#5a1420">
+<link rel="icon" href="assets/icons/icon-192.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/live.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ShaadiNama">
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <a href="#top" class="brand script" id="brand"></a>
+  <nav class="site-nav" id="topnav">
+    <a href="#moments">Moments</a><a href="#events">Events</a><a href="#venue">Venue</a><a href="#updates">Live</a><a href="#album">Album</a><a href="#wishes">Wishes</a><a href="#chat">Chat</a>
+  </nav>
+</header>
+
+<section id="top" class="hero">
+  <div class="hero-photo"><img id="heroImg" alt="Sarvesh and Shivangi"></div>
+  <div class="hero-text">
+    <p class="kicker reveal" id="heroKicker"></p>
+    <h1 class="script hero-names reveal"><span id="heroGroom"></span><span class="amp">&amp;</span><span id="heroBride"></span></h1>
+    <p class="hero-tag reveal" id="heroTag"></p>
+    <p class="hero-date reveal"><span id="heroPlace"></span></p>
+    <a href="#events" class="btn btn-gold reveal">See the celebrations</a>
+  </div>
+</section>
+
+<main>
+  <section id="moments" class="strip-section">
+    <h2 class="title"><small>Our</small>Moments</h2>
+    <div class="strip" id="strip" aria-label="Photo strip"><div class="strip-track" id="stripTrack"></div></div>
+  </section>
+
+  <section id="countdown-band" class="band">
+    <p class="kicker light">Scratch the card to reveal the countdown</p>
+    <div class="scratch-card" id="scratchCard">
+      <div class="scratch-stage">
+        <div class="scratch-date" id="scratchDate">
+          <p class="kicker-sm">Save the date</p>
+          <p class="script-date" id="scratchDateText"></p>
+        </div>
+        <div class="countdown" id="countdown" aria-live="polite">
+        <div><b id="cdD">--</b><span>Days</span></div>
+        <div><b id="cdH">--</b><span>Hours</span></div>
+        <div><b id="cdM">--</b><span>Minutes</span></div>
+        <div><b id="cdS">--</b><span>Seconds</span></div>
+        </div>
+      </div>
+      <canvas id="scratchCanvas" class="scratch-canvas" aria-hidden="true"></canvas>
+      <button class="scratch-reveal" id="scratchReveal" type="button">Reveal instead</button>
+    </div>
+  </section>
+
+  <section id="events" class="wash" aria-label="Wedding celebrations">
+    <div class="wash-pin">
+      <div class="wash-photos" id="washPhotos" aria-hidden="true"></div>
+      <div class="wash-tint" id="washTint" aria-hidden="true"></div>
+      <div class="wash-head"><small>The</small><span class="script">Celebrations</span></div>
+      <div class="wash-layers" id="washLayers"></div>
+      <div class="wash-dots" id="washDots" aria-hidden="true"></div>
+      <div class="wash-hint" id="washHint" aria-hidden="true">Scroll</div>
+    </div>
+  </section>
+
+  <section id="updates" class="section section-maroon live-section">
+    <h2 class="title light"><small>Shaadi ki</small>Live Updates</h2>
+    <p class="lead light">Jaise hi koi rasam shuru hogi, aapke phone par notification aa jayega, aapke naam ke saath.</p>
+    <div class="live-grid">
+      <div class="live-card">
+        <h3>Kya chal raha hai</h3>
+        <ul class="live-list" id="liveList"></ul>
+      </div>
+      <form class="live-card push-card" id="pushForm" novalidate>
+        <h3>🔔 Notifications chalu karo</h3>
+        <label class="field light"><span>Aapka naam</span><input id="pushName" maxlength="40" placeholder="jaise Neha Didi" autocomplete="name"></label>
+        <div class="field light"><span>Aap kis taraf se ho?</span><div class="side-pick" id="pushSide"></div></div>
+        <button class="btn btn-gold" id="pushBtn" type="submit">🔔 Updates chalu karo</button>
+        <p class="live-msg" id="pushMsg"></p>
+        <button type="button" class="btn btn-ghost light small-btn" id="installBtn" hidden>📲 App install karo</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="venue" class="section">
+    <h2 class="title"><small>The</small>Venue</h2>
+    <div class="venue">
+      <div class="venue-info">
+        <h3 id="venueName"></h3>
+        <p id="venueAddr"></p>
+        <p class="venue-when" id="venueWhen"></p>
+        <div class="btn-row">
+          <a class="btn btn-gold" id="dirBtn" target="_blank" rel="noopener">Get directions</a>
+          <button class="btn btn-ghost" id="copyAddr">Copy address</button>
+        </div>
+        <p class="small muted">Haldi &amp; Mehndi are at home. Address shared with you personally.</p>
+      </div>
+      <div class="map-wrap"><img id="venuePhoto" src="assets/img/venue.jpg" alt="The wedding venue, decorated"></div>
+    </div>
+  </section>
+
+  <section id="hashtags" class="section section-maroon">
+    <h2 class="title light"><small>Share the love</small>Hashtags</h2>
+    <p class="lead light">Use these when you post photos. Tap one to copy it.</p>
+    <div class="tags" id="tags"></div>
+  </section>
+
+  <section id="album" class="section section-cream">
+    <h2 class="title"><small>Our shared</small>Photo Album</h2>
+    <p class="lead">Every photo you take is a memory. Add yours here and everyone can see them, no sign-in needed.</p>
+    <div class="uploader" id="uploader">
+      <label class="field"><span>Your name (optional)</span><input id="upName" maxlength="60" placeholder="e.g. Neha (bride's cousin)"></label>
+      <label class="field" id="codeField" hidden><span>Album code</span><input id="upCode" maxlength="40" placeholder="Code from the family"></label>
+      <label class="drop" id="drop">
+        <input type="file" id="fileInput" accept="image/*,video/*" multiple hidden>
+        <span class="drop-icon">📷</span>
+        <b>Tap to choose photos &amp; videos</b>
+        <span class="muted small">or drag them here · photos up to 30 MB, videos up to 30 MB each</span>
+      </label>
+      <ul class="queue" id="queue"></ul>
+      <p class="album-off" id="albumOff" hidden>The album opens soon. Check back on the wedding days!</p>
+    </div>
+    <div class="gallery-head">
+      <h3>Latest from guests <span id="galleryCount" class="muted"></span></h3>
+      <a class="btn btn-ghost small-btn" id="folderBtn" target="_blank" rel="noopener" hidden>Open full album</a>
+    </div>
+    <div class="gallery" id="gallery"></div>
+    <button class="btn btn-ghost" id="moreBtn" hidden>Show more</button>
+  </section>
+
+  <section id="wishes" class="section section-cream">
+    <h2 class="title"><small>Blessings for</small>The Couple</h2>
+    <p class="lead">Leave a wish or blessing for Sarvesh &amp; Shivangi — it'll appear right here for everyone to see.</p>
+    <form class="wish-form" id="wishForm">
+      <label class="field"><span>Your name (optional)</span><input id="wishName" maxlength="60" placeholder="e.g. Neha (bride's cousin)"></label>
+      <label class="field"><span>Your message</span><textarea id="wishMsg" maxlength="400" rows="3" placeholder="Wishing you a lifetime of love and laughter..." required></textarea></label>
+      <button class="btn btn-gold" id="wishSubmit" type="submit">Send your wishes</button>
+    </form>
+    <div class="wishes-wall" id="wishesWall"></div>
+    <button class="btn btn-ghost" id="wishesMore" hidden>Show more</button>
+  </section>
+  <section id="chat" class="section section-cream chat-section">
+    <h2 class="title"><small>Family</small>Chat</h2>
+    <p class="lead">Kaun kahan hai, kisko bulana hai, kab nikalna hai, sab yahin likho. Bhaag-daud kam, masti zyada.</p>
+    <div class="chat-box">
+      <div class="chat-top"><span>🔓 Yeh chat sab dekh sakte hain. Personal baatein yahan na likhein.</span><span class="chat-dot">● live</span></div>
+      <div class="chat-pin" id="chatPin" hidden></div>
+      <div class="chat-list" id="chatList" aria-live="polite"><p class="chat-empty">Messages load ho rahe hain...</p></div>
+      <button type="button" class="chat-new" id="chatNew" hidden>↓ Naye messages</button>
+      <div class="chat-chips">
+        <button type="button">Main pahunch gaya/gayi ✅</button>
+        <button type="button">Kahan ho sab? 🙋</button>
+        <button type="button">Khana lag gaya hai 🍽️</button>
+        <button type="button">Family photo time 📸 sab stage par aao</button>
+      </div>
+      <form class="chat-form" id="chatForm">
+        <div class="chat-who" id="chatWho">
+          <input id="chatName" maxlength="40" placeholder="Aapka naam" autocomplete="name">
+          <select id="chatSide" aria-label="Kis taraf se"></select>
+        </div>
+        <p class="chat-me" id="chatMe" hidden>Aap: <b></b> <button type="button" id="chatChange">badlo</button></p>
+        <div class="chat-row">
+          <textarea id="chatText" maxlength="300" rows="1" placeholder="Jaise: Sister aa rahi hai, sab ready ho jao!"></textarea>
+          <button class="chat-send" type="submit" aria-label="Bhejo">➤</button>
+        </div>
+        <p class="chat-count" id="chatCount">0/300</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p class="script footer-names" id="footNames"></p>
+  <p id="footDate"></p>
+  <p class="muted small" id="footFamily"></p>
+</footer>
+
+<audio id="bgm" loop preload="auto"></audio>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lb-close" id="lbClose" aria-label="Close">&times;</button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous">&#8249;</button>
+  <div class="lb-stage" id="lbStage"></div>
+  <button class="lb-nav lb-next" id="lbNext" aria-label="Next">&#8250;</button>
+  <p class="lb-cap" id="lbCap"></p>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+<script src="js/live.js"></script>
+<script src="js/chat.js"></script>
+</body>
+</html>

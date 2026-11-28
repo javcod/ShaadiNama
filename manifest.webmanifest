@@ -1,0 +1,22 @@
+{
+  "name": "ShaadiNama · Sarvesh & Shivangi",
+  "short_name": "ShaadiNama",
+  "description": "ShaadiNama: Sarvesh & Shivangi ki shaadi, live updates, events, family chat aur photo album.",
+  "id": "./",
+  "start_url": "./?source=app",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#43101a",
+  "theme_color": "#5a1420",
+  "lang": "en-IN",
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Family Chat", "url": "./#chat", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Live Updates", "url": "./#updates", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
