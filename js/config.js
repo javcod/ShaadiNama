@@ -6,7 +6,7 @@ window.WEDDING = {
   city: "Lucknow",
 
   // After deploying apps-script/Code.gs, paste the Web App URL here (ends with /exec).
-  albumScriptUrl: "https://script.google.com/macros/s/AKfycbyENxa15L_r9wys-uAZCD21-OpduzIgNotTnrtIwuk5qyvqs8Kw-k4CW8b-Ui81hTtO8A/exec",
+  albumScriptUrl: "https://script.google.com/macros/s/AKfycbyVxMjzri7RzXUhYp3FwoL-CL9LQpyG67TWD2IEPp2K-92uP83MVz3fZKyHJP1VIpvhUQ/exec",
   // Google Drive folder link for the album (shown as "Open full album").
   albumFolderUrl: "https://drive.google.com/drive/folders/1nrUSpvbTU05Zx7bah58QsW9uAYqmVMRe",
   // Optional: if you set UPLOAD_CODE in Code.gs, set the same code here.
