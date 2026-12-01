@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ShaadiNama download karo · Sarvesh & Shivangi</title>
+<meta name="description" content="Sarvesh & Shivangi ki shaadi ka app. Har rasam ki live khabar, family chat aur photo album.">
+<meta name="theme-color" content="#5a1420">
+<meta property="og:title" content="ShaadiNama 💛 App download karo">
+<meta property="og:description" content="Sarvesh & Shivangi ki shaadi: har rasam ki live khabar seedha aapke phone par.">
+<meta property="og:image" content="assets/icons/icon-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ShaadiNama">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  :root { --gold: #c9a04a; --gold-l: #e7c97c; --ink: #3a1a10; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body { min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: max(28px, env(safe-area-inset-top)) 18px max(28px, env(safe-area-inset-bottom)); background: radial-gradient(circle at 50% 18%, #8a2433, #43101a 70%); color: #f7e9d2; font-family: "Cormorant Garamond", Georgia, serif; text-align: center; }
+  main { width: min(420px, 100%); }
+  .logo { display: block; margin: 0 auto; width: 112px; height: 112px; border-radius: 28px; box-shadow: 0 14px 40px rgba(0, 0, 0, .4); }
+  h1 { margin: 14px 0 0; font-family: "Great Vibes", cursive; font-weight: 400; font-size: 3.4rem; line-height: 1; color: var(--gold-l); }
+  .sub { margin: 8px 0 4px; font-family: Cinzel, serif; font-size: .7rem; letter-spacing: .22em; text-transform: uppercase; color: #e8cfa8; }
+  .tag { margin: 0 0 22px; font-size: 1.15rem; }
+  .card { background: rgba(255, 255, 255, .06); border: 1px solid rgba(231, 201, 124, .35); border-radius: 22px; padding: 22px 18px; display: grid; gap: 14px; text-align: left; }
+  .card[hidden] { display: none; }
+  .card h2 { margin: 0; font-size: 1.45rem; font-weight: 600; color: #fff; }
+  .card p { margin: 0; font-size: 1.08rem; line-height: 1.4; }
+  ol { margin: 0; padding-left: 22px; display: grid; gap: 10px; font-size: 1.08rem; line-height: 1.35; }
+  .btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; border: 0; border-radius: 999px; padding: 16px 20px; font-family: Cinzel, serif; font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; cursor: pointer; background: linear-gradient(135deg, #e2c071, #b8893a); color: var(--ink); box-shadow: 0 10px 28px rgba(0, 0, 0, .3); }
+  .btn.ghost { background: transparent; color: var(--gold-l); border: 1px solid rgba(231, 201, 124, .6); box-shadow: none; }
+  .key { display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 6px; border-radius: 7px; background: #f2f2f6; color: #1a73e8; font-weight: 700; font-size: .95rem; vertical-align: middle; }
+  .feat { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 6px; font-size: 1.02rem; color: #f0dcbc; }
+  .small { font-size: .92rem !important; color: #e8cfa8; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(120px); background: #2a0b11; color: #fff; padding: 12px 18px; border-radius: 999px; border: 1px solid rgba(231, 201, 124, .5); transition: transform .3s; font-size: 1rem; }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="assets/icons/icon-512.png" alt="ShaadiNama app icon" width="112" height="112">
+  <h1>ShaadiNama</h1>
+  <p class="sub">Sarvesh &amp; Shivangi ki shaadi</p>
+  <p class="tag">Har rasam ki live khabar, seedha aapke phone par 💛</p>
+
+  <section class="card" id="android" hidden>
+    <h2>📲 App download karo</h2>
+    <p>Free hai, 1 MB se bhi chhota, Play Store ki zaroorat nahi.</p>
+    <button class="btn" id="installBtn" type="button">⬇ Install ShaadiNama</button>
+    <div id="androidManual" hidden>
+      <ol>
+        <li>Upar right mein <span class="key">⋮</span> dabao</li>
+        <li><b>Install app</b> ya <b>Add to Home screen</b> chuno</li>
+        <li><b>Install</b> dabao. App Home Screen par aa jayega</li>
+      </ol>
+    </div>
+    <a class="btn ghost" href="./">Bina install kiye kholo</a>
+  </section>
+
+  <section class="card" id="ios" hidden>
+    <h2>📲 iPhone par install karo</h2>
+    <ol>
+      <li>Neeche Safari bar mein <b>Share</b> <span class="key">⬆︎</span> dabao</li>
+      <li>Scroll karke <b>Add to Home Screen</b> chuno</li>
+      <li>Upar right mein <b>Add</b> dabao</li>
+      <li>Home Screen se <b>ShaadiNama</b> kholo aur notifications <b>Allow</b> karo</li>
+    </ol>
+    <p class="small">iOS 16.4 ya naya chahiye. Settings › General › About mein version dekh sakte ho.</p>
+  </section>
+
+  <section class="card" id="iosOther" hidden>
+    <h2>Safari mein kholo</h2>
+    <p>iPhone par app sirf <b>Safari</b> se install hota hai. Link copy karke Safari mein paste karo.</p>
+    <button class="btn" id="copyBtn" type="button">🔗 Link copy karo</button>
+  </section>
+
+  <section class="card" id="inapp" hidden>
+    <h2>Chrome mein kholo</h2>
+    <p>Yeh link kisi app ke andar khula hai, yahan se install nahi hoga.</p>
+    <a class="btn" id="chromeBtn" href="#">Chrome mein kholo</a>
+    <p class="small">Na chale toh upar <span class="key">⋮</span> dabao aur <b>Open in Chrome</b> / <b>Open in browser</b> chuno.</p>
+  </section>
+
+  <section class="card" id="desktop" hidden>
+    <h2>Phone par kholo 📱</h2>
+    <p>ShaadiNama phone ke liye bana hai. Yeh link apne phone par WhatsApp karo, ya seedha website dekho.</p>
+    <button class="btn" id="installBtnDesk" type="button" hidden>⬇ Is computer par install karo</button>
+    <a class="btn ghost" href="./">Website kholo</a>
+  </section>
+
+  <section class="card" id="done" hidden>
+    <h2>✅ Install ho gaya!</h2>
+    <p>Home Screen par <b>ShaadiNama</b> icon dhoondo aur kholo. Pehli baar apna naam daalo aur notifications Allow karo.</p>
+    <a class="btn ghost" href="./">Abhi kholo</a>
+  </section>
+
+  <ul class="feat">
+    <li>🔴 Rasam shuru hote hi notification</li>
+    <li>💬 Family chat: kaun kahan hai, sab yahin</li>
+    <li>📸 Shaadi ka photo album</li>
+  </ul>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const ua = navigator.userAgent;
+  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  if (standalone) { location.replace("./"); return; }
+  const isIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const isAndroid = /android/i.test(ua);
+  const inApp = /FBAN|FBAV|Instagram|Line\/|Snapchat|; wv\)/i.test(ua);
+  const iosSafari = isIOS && /Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|GSA\//i.test(ua) && !inApp;
+  const show = id => { document.querySelectorAll(".card").forEach(c => c.hidden = c.id !== id); };
+  const toast = m => { const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2600); };
+  const appUrl = new URL("./", location.href).href;
+  const installUrl = location.href.split("#")[0];
+
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+
+  let prompt = null;
+  window.addEventListener("beforeinstallprompt", e => {
+    e.preventDefault();
+    prompt = e;
+    $("#androidManual").hidden = true;
+    $("#installBtnDesk").hidden = false;
+  });
+  window.addEventListener("appinstalled", () => show("done"));
+
+  async function install() {
+    if (!prompt) { $("#androidManual").hidden = false; toast("Neeche diye steps follow karo 👇"); return; }
+    const p = prompt; prompt = null;
+    p.prompt();
+    const r = await p.userChoice.catch(() => ({}));
+    if (r.outcome === "accepted") show("done");
+    else { $("#androidManual").hidden = false; toast("Install cancel hua. Dobara try karo"); }
+  }
+  $("#installBtn").addEventListener("click", install);
+  $("#installBtnDesk").addEventListener("click", install);
+
+  $("#copyBtn").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(installUrl); toast("Link copy ho gaya! Safari mein paste karo"); }
+    catch (e) { window.prompt("Yeh link copy karo:", installUrl); }
+  });
+
+  if (inApp && isAndroid) {
+    const u = new URL(installUrl);
+    $("#chromeBtn").href = `intent://${u.host}${u.pathname}${u.search}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(installUrl)};end`;
+    show("inapp");
+  } else if (inApp && isIOS) show("iosOther");
+  else if (isIOS) show(iosSafari ? "ios" : "iosOther");
+  else if (isAndroid) { show("android"); setTimeout(() => { if (!prompt) $("#androidManual").hidden = false; }, 2500); }
+  else show("desktop");
+})();
+</script>
+</body>
+</html>
